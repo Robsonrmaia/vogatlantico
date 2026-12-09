@@ -9,7 +9,8 @@
 <meta property="og:title" content="Marcos e Indaiá · Plano de Gestão 2027–2028">
 <meta property="og:description" content="Chapa Trabalho e Transparência — Condomínio VOG Atlântico, Ilhéus-BA. Eleição em 15 de dezembro de 2026.">
 <meta property="og:image" content="img/portaria.jpg">
-<meta name="theme-color" content="#0b2a3a">
+<link rel="icon" href="img/logo.png">
+<meta name="theme-color" content="#0064b3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,8 +21,8 @@
    COLOUR and TYPE: oceano profundo, areia e água-marinha; DM Serif Display + Manrope.
    LAYOUT: bandas cheias alternando escuro/areia; propostas em cartões abríveis; cronograma em trilho. */
 :root{color-scheme:light dark;
---ocean:#0b2a3a;--deep:#071d29;--sea:#14707f;--aqua:#3fb8c2;--foam:#d9f1f2;
---sand:light-dark(#f4ecdf,#13222b);--card:light-dark(#fffdf9,#182c37);--ink:light-dark(#10242f,#eaf2f3);--mute:light-dark(#4f636c,#a9bcc2);--line:light-dark(#e2d6c3,#24404d)}
+--ocean:#0a3b6b;--deep:#062649;--sea:#0064b3;--aqua:#45c5b9;--foam:#d6f3ef;--sun:#fecf02;--ink0:#0a0a0a;
+--sand:light-dark(#fbfaf6,#0c1a2b);--card:light-dark(#ffffff,#132538);--ink:light-dark(#0e1620,#eef3f8);--mute:light-dark(#4a5866,#a7b6c6);--line:light-dark(#e6e2d8,#22384f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -42,22 +43,23 @@ h2{font-size:clamp(34px,5vw,56px)}
 
 <!-- ===== NAV ===== -->
 <style>
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--aqua),#fff);z-index:60}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--sun),var(--aqua),var(--sea));z-index:60}
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:14px max(5vw,18px);color:#fff;transition:background .4s,box-shadow .4s,padding .4s}
-nav.solid{background:rgba(7,29,41,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 30px rgba(0,0,0,.18);padding-block:10px}
+nav.solid{background:rgba(6,38,73,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 30px rgba(0,0,0,.18);padding-block:10px}
 .brand{font-family:"DM Serif Display",serif;font-size:22px;color:#fff;text-decoration:none;white-space:nowrap}
-.brand small{font-family:Manrope;font-size:12px;opacity:.75;margin-left:8px;letter-spacing:.02em}
+.brand{display:inline-flex;align-items:center;gap:12px}
+.blogo{height:38px;width:auto;padding-right:12px;border-right:1px solid rgba(255,255,255,.3)}
 nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:999px;opacity:.82;transition:opacity .2s,background .2s}
 nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 .pbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font:600 14px Manrope;cursor:pointer;white-space:nowrap}
 .pbtn:hover{background:rgba(255,255,255,.18)}
 @media(max-width:960px){nav ul{display:none}.pbtn{margin-left:auto}}
-@media(max-width:480px){.brand small{display:none}.pbtn span{display:none}.pbtn{padding:0 14px}}
+@media(max-width:480px){.brand{font-size:19px;gap:10px}.blogo{height:32px;padding-right:10px}.pbtn span{display:none}.pbtn{padding:0 14px}}
 </style>
 <div id="bar"></div>
 <nav id="nav">
-  <a class="brand" href="#inicio">Marcos &amp; Indaiá<small>VOG Atlântico</small></a>
+  <a class="brand" href="#inicio"><img src="img/logo-claro.png" alt="VOG Atlântico" class="blogo">Marcos &amp; Indaiá</a>
   <ul>
     <li><a href="#chapa">A chapa</a></li>
     <li><a href="#gestao">Gestão</a></li>
@@ -74,18 +76,25 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 <!-- ===== HERO ===== -->
 <style>
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--deep)}
-.hero .ph{position:absolute;inset:-6%;background:url(img/portaria.jpg) center/cover;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
-@keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-2%,-1.5%)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,29,41,.55) 0%,rgba(7,29,41,.15) 32%,rgba(7,29,41,.72) 72%,rgba(7,29,41,.96) 100%)}
+.hero .ph{position:absolute;inset:-6%;background:url(img/portaria.jpg) 60% 35%/cover;animation:kb 26s ease-in-out infinite alternate;will-change:transform;transform-origin:64% 22%}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14)}}
+@media(max-width:760px){
+ .hero .ph{inset:0 0 auto 0;height:60svh;background-position:68% 40%;background-size:cover;transform-origin:64% 30%}
+ @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+ .hero::after{background:linear-gradient(180deg,rgba(6,38,73,.45) 0,rgba(6,38,73,0) 90px,rgba(6,38,73,0) 34svh,rgba(6,38,73,.85) 50svh,#062649 60svh)}
+ header.hero .in{padding-top:46svh;padding-bottom:110px}
+ header.hero .tag{margin-bottom:16px}
+}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,38,73,.55) 0%,rgba(6,38,73,.15) 32%,rgba(6,38,73,.72) 72%,rgba(6,38,73,.96) 100%)}
 .hero .in{position:relative;z-index:2;padding:140px max(5vw,18px) clamp(120px,14vw,170px);max-width:1280px;width:100%;margin:0 auto}
-.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;padding:8px 14px;border-radius:999px;background:rgba(63,184,194,.22);border:1px solid rgba(63,184,194,.55);margin-bottom:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;padding:8px 14px;border-radius:999px;background:rgba(254,207,2,.18);border:1px solid rgba(254,207,2,.6);margin-bottom:22px}
 .hero h1{font-size:clamp(46px,8.6vw,112px);line-height:.98}
 .hero h1 em{font-style:italic;color:var(--foam)}
 .hero .sub{font-size:clamp(17px,1.6vw,20px);max-width:620px;opacity:.9;margin:22px 0 30px}
 .who{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px}
 .who b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:24px}
 .who span{opacity:.75}
-.hcta{align-self:center;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--aqua);color:var(--deep);font-weight:700;text-decoration:none;transition:transform .3s,background .3s}
+.hcta{align-self:center;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--sun);color:var(--ink0);font-weight:700;text-decoration:none;transition:transform .3s,background .3s}
 .hcta:hover{transform:translateY(-2px);background:#fff}
 .line-in{display:block;overflow:hidden}.line-in>span{display:block;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
 .line-in:nth-child(2)>span{animation-delay:.15s}
@@ -127,7 +136,7 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
   </div>
   <div class="scrolldn" aria-hidden="true"></div>
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="rgba(63,184,194,.35)" d="M0 50 C180 20 360 80 540 52 S900 20 1080 50 1440 70 1600 40 V90 H0Z"/>
+    <path fill="rgba(69,197,185,.35)" d="M0 50 C180 20 360 80 540 52 S900 20 1080 50 1440 70 1600 40 V90 H0Z"/>
     <path fill="var(--sand)" d="M0 62 C200 40 380 88 600 64 S980 36 1180 62 1440 80 1620 58 V90 H0Z"/>
   </svg>
 </header>
@@ -137,9 +146,10 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 .chapa .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .chapa p.lead{font-size:clamp(18px,1.7vw,21px);color:var(--mute);margin:22px 0 0;max-width:560px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 22px 24px;text-align:center;box-shadow:0 18px 40px -24px rgba(11,42,58,.35);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
-.pc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -26px rgba(11,42,58,.45)}
-.mono{width:104px;height:104px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font:400 40px "DM Serif Display",serif;color:#fff;background:radial-gradient(circle at 30% 25%,var(--aqua),var(--sea) 55%,var(--ocean));box-shadow:0 0 0 6px var(--card),0 0 0 7px var(--line)}
+.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 22px 24px;text-align:center;box-shadow:0 18px 40px -24px rgba(10,59,107,.35);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -26px rgba(10,59,107,.45)}
+.mono{width:104px;height:104px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font:400 40px "DM Serif Display",serif;color:#fff;background:radial-gradient(circle at 30% 25%,var(--aqua),var(--sea) 60%,var(--ocean))}
+.pc:nth-child(2) .mono{background:radial-gradient(circle at 30% 25%,var(--sun),var(--aqua) 55%,var(--sea));box-shadow:0 0 0 6px var(--card),0 0 0 7px var(--line)}
 .pc h3{font-size:26px}.pc .role{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--sea);background:color-mix(in srgb,var(--aqua) 16%,transparent);padding:5px 12px;border-radius:999px}
 .dates{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
 .dt{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;border:1px dashed var(--line)}
@@ -172,8 +182,10 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 .eixos .kick{color:var(--aqua)}
 .ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
 .ex a{position:relative;display:block;padding:30px 26px 28px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;overflow:hidden;transition:background .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.ex a:hover{background:rgba(63,184,194,.14);transform:translateY(-6px)}
-.ex .n{font:400 64px/1 "DM Serif Display",serif;color:var(--aqua);opacity:.9}
+.ex a:hover{background:rgba(69,197,185,.14);transform:translateY(-6px)}
+.ex .n{font:400 64px/1 "DM Serif Display",serif;color:var(--aqua);opacity:.95}
+.ex a:nth-child(1) .n{color:var(--sun)}.ex a:nth-child(3) .n{color:#4fa3ea}
+.ex a:nth-child(1):hover .go{background:var(--sun);border-color:var(--sun);color:var(--ink0)}
 .ex h3{font-size:28px;margin:12px 0 8px}
 .ex p{margin:0;opacity:.75;font-size:15px}
 .ex .go{position:absolute;right:22px;top:26px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .4s,background .4s}
@@ -206,7 +218,7 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 .sec-head p{margin:0;color:var(--mute);max-width:420px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .cardp{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:box-shadow .5s,border-color .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.cardp:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(11,42,58,.5)}
+.cardp:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(10,59,107,.5)}
 .cardp.open{border-color:var(--aqua)}
 .cardp button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:56px 1fr 36px;gap:16px;align-items:center;width:100%;padding:24px;cursor:pointer;min-height:44px}
 .cardp button:focus-visible{outline:3px solid var(--aqua);outline-offset:-3px}
@@ -222,7 +234,8 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 .body p{margin:0;padding:0 24px 8px 96px;color:var(--mute)}
 .body ul{margin:10px 0 0;padding:0 24px 24px 96px;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .body li{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--sand);border:1px solid var(--line)}
-.prio{margin-top:22px;display:flex;gap:18px;align-items:center;padding:24px 28px;border-radius:22px;background:linear-gradient(120deg,var(--sea),var(--ocean));color:#fff}
+.prio{margin-top:22px;display:flex;gap:18px;align-items:center;padding:24px 28px;border-radius:22px;background:linear-gradient(120deg,var(--sea),var(--ocean));color:#fff;border-left:6px solid var(--sun)}
+.prio svg{color:var(--sun)}
 .prio svg{flex:none}
 .prio p{margin:0;font-size:clamp(17px,1.6vw,20px)}.prio b{font-weight:700}
 .allbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Manrope;cursor:pointer;white-space:nowrap}
@@ -248,7 +261,7 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 <style>
 .pband{position:relative;height:clamp(380px,70vh,640px);overflow:hidden;color:#fff;display:grid;align-items:end}
 .pband .ph{position:absolute;left:0;right:0;top:-18%;height:136%;background:url(img/piscina-deck.jpg) 50% 62%/cover;will-change:transform}
-.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,29,41,0) 30%,rgba(7,29,41,.85))}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,38,73,0) 30%,rgba(6,38,73,.85))}
 .pband .q{position:relative;z-index:2;padding:0 max(5vw,18px) clamp(36px,5vw,64px);max-width:1180px;margin:0 auto;width:100%}
 .pband h2{font-size:clamp(34px,5.4vw,64px);font-style:italic}
 .pband p{margin:10px 0 0;opacity:.85;max-width:520px}
@@ -282,7 +295,7 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 .track figure{flex:0 0 min(78vw,720px);margin:0;scroll-snap-align:center;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#0f3446}
 .track img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .track figure:hover img{transform:scale(1.06)}
-.track figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 18px;background:linear-gradient(transparent,rgba(7,29,41,.85));font-weight:600}
+.track figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 18px;background:linear-gradient(transparent,rgba(6,38,73,.85));font-weight:600}
 .gnote{font-size:13px;opacity:.6;margin:0}
 .gfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
 .gdots{display:flex;gap:2px}
@@ -354,8 +367,8 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 .st{position:absolute;width:42%;text-align:center;translate:-50% -50%}
 .st b{display:block;font:400 clamp(22px,2.6vw,32px)/1.1 "DM Serif Display",serif;transition:color .5s,transform .5s}
 .st small{font-size:13px;opacity:.6}
-.st.on b{color:var(--aqua);transform:scale(1.12)}
-.center{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;text-align:center;background:rgba(63,184,194,.12);border:1px solid rgba(63,184,194,.35);font-size:14px;font-weight:600;line-height:1.35;padding:10px}
+.st.on b{color:var(--sun);transform:scale(1.12)}
+.center{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;text-align:center;background:rgba(69,197,185,.12);border:1px solid rgba(69,197,185,.35);font-size:14px;font-weight:600;line-height:1.35;padding:10px}
 .slogan{margin-top:clamp(50px,7vw,90px);text-align:center}
 .slogan h2{font-size:clamp(30px,4.6vw,58px)}
 .slogan h2 span{display:inline-block;opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
@@ -374,7 +387,7 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
       <div class="ring rv" aria-label="Ciclo: planejar, executar, acompanhar, prestar contas">
         <svg viewBox="0 0 400 400" aria-hidden="true">
           <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
-          <g class="orbit"><circle cx="200" cy="200" r="150" fill="none" stroke="#3fb8c2" stroke-width="3" stroke-dasharray="120 822" stroke-linecap="round"/><circle cx="350" cy="200" r="7" fill="#3fb8c2"/></g>
+          <g class="orbit"><circle cx="200" cy="200" r="150" fill="none" stroke="#45c5b9" stroke-width="3" stroke-dasharray="120 822" stroke-linecap="round"/><circle cx="350" cy="200" r="7" fill="#45c5b9"/></g>
         </svg>
         <div class="st" style="left:50%;top:7%"><b>Planejar</b><small>diagnóstico</small></div>
         <div class="st" style="left:91%;top:50%"><b>Executar</b><small>com orçamento</small></div>
@@ -394,7 +407,7 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 <style>
 .mapa .mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
 .mapa p.lead{color:var(--mute);margin:18px 0 0}
-.mframe{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(11,42,58,.6);aspect-ratio:16/10;background:var(--card)}
+.mframe{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(10,59,107,.6);aspect-ratio:16/10;background:var(--card)}
 .mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mframe .ph-map{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font-size:15px}
 .pin{display:flex;gap:14px;align-items:flex-start;margin-top:24px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
@@ -431,16 +444,19 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 <!-- ===== PEDIDO DE VOTO ===== -->
 <style>
 .voto{position:relative;overflow:hidden;background:var(--sand);text-align:center}
-.voto .card{position:relative;max-width:980px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(22px,5vw,70px);border-radius:32px;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(11,42,58,.55)}
+.voto .card{position:relative;max-width:980px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(22px,5vw,70px);border-radius:32px;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(10,59,107,.55)}
 .voto .card::before{content:"";position:absolute;inset:-2px;border-radius:34px;padding:2px;background:conic-gradient(from var(--a,0deg),var(--aqua),transparent 30%,var(--sea) 60%,transparent 80%,var(--aqua));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 8s linear infinite}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
 .voto .kick{justify-content:center}
+.vlogo{display:block;height:clamp(70px,9vw,104px);width:auto;margin:0 auto 22px}
+:root[data-theme=dark] .vlogo{content:url(img/logo-claro.png)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .vlogo{content:url(img/logo-claro.png)}}
 .voto h2{font-size:clamp(38px,6.4vw,78px)}
 .voto h2 em{color:var(--sea)}
 .voto p.lead{font-size:clamp(17px,1.7vw,21px);color:var(--mute);max-width:640px;margin:22px auto 0}
 .big{display:inline-flex;align-items:center;gap:18px;margin:34px auto 0;padding:16px 26px;border-radius:20px;background:var(--ocean);color:#fff;text-align:left}
-.big b{font:400 64px/1 "DM Serif Display",serif;color:var(--aqua)}
+.big b{font:400 64px/1 "DM Serif Display",serif;color:var(--sun)}
 .big span{font-size:15px;line-height:1.35}.big strong{display:block;font-size:19px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 .cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px Manrope;text-decoration:none;cursor:pointer;border:0;transition:transform .3s,box-shadow .3s}
@@ -451,15 +467,15 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 @keyframes pl{0%,100%{box-shadow:0 14px 30px -14px rgba(31,168,85,.7)}50%{box-shadow:0 14px 30px -14px rgba(31,168,85,.7),0 0 0 10px rgba(31,168,85,.12)}}
 .copied{font-size:14px;color:var(--sea);min-height:22px;margin:12px 0 0}
 /* chamada fixa */
-.fab{position:fixed;z-index:45;left:50%;bottom:18px;translate:-50% 140%;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(7,29,41,.92);color:#fff;font-size:14px;font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:translate .6s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.fab{position:fixed;z-index:45;left:50%;bottom:18px;translate:-50% 140%;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(6,38,73,.92);color:#fff;font-size:14px;font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:translate .6s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
 .fab.show{translate:-50% 0}
-.fab a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--aqua);color:var(--deep);text-decoration:none;font-weight:700}
+.fab a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sun);color:var(--ink0);text-decoration:none;font-weight:700}
 body.pres .fab{display:none}
 @media(max-width:420px){.fab{font-size:13px;padding-left:14px}.big b{font-size:48px}}
 </style>
 <section class="band voto" id="voto" data-slide>
   <div class="card rv">
-    <div class="kick">Conto com o seu voto</div>
+    <img src="img/logo.png" alt="VOG Atlântico" class="vlogo"><div class="kick">Conto com o seu voto</div>
     <h2>Dia 15, vote<br><em>Marcos e Indaiá.</em></h2>
     <p class="lead">Se você quer um VOG Atlântico com as contas em ordem, a portaria mais segura, as áreas comuns bem cuidadas e prestação de contas todo mês, venha votar na <b>Chapa Trabalho e Transparência</b>. Cada voto conta, e cada condômino será ouvido.</p>
     <div class="big"><b>15</b><span><strong>de dezembro de 2026</strong>Eleição condominial · participe da assembleia</span></div>
@@ -479,12 +495,13 @@ body.pres .fab{display:none}
 footer{background:var(--deep);color:#fff;padding:44px max(5vw,18px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
 footer b{font:400 26px "DM Serif Display",serif}
+.flogo{height:64px;width:auto}
 footer p{margin:4px 0 0;opacity:.65;font-size:14px}
-footer .vote{padding:14px 22px;border-radius:999px;background:var(--aqua);color:var(--deep);font-weight:700;white-space:nowrap}
+footer .vote{padding:14px 22px;border-radius:999px;background:var(--sun);color:var(--ink0);font-weight:700;white-space:nowrap}
 /* modo apresentação */
 body.pres .band,body.pres .hero,body.pres .pband{min-height:100vh}
 body.pres nav ul{display:none}
-.phud{position:fixed;z-index:70;right:18px;bottom:18px;display:none;gap:6px;align-items:center;padding:6px;border-radius:999px;background:rgba(7,29,41,.85);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.phud{position:fixed;z-index:70;right:18px;bottom:18px;display:none;gap:6px;align-items:center;padding:6px;border-radius:999px;background:rgba(6,38,73,.85);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 body.pres .phud{display:flex}
 .phud button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
 .phud button:hover{background:var(--aqua)}
@@ -492,7 +509,7 @@ body.pres .phud{display:flex}
 </style>
 <footer>
   <div class="wrap">
-    <div><b>Marcos e Indaiá</b><p>Chapa Trabalho e Transparência · Condomínio VOG Atlântico · Ilhéus, BA</p></div>
+    <img src="img/logo-claro.png" alt="VOG Atlântico" class="flogo"><div><b>Marcos e Indaiá</b><p>Chapa Trabalho e Transparência · Condomínio VOG Atlântico · Ilhéus, BA</p></div>
     <div class="vote">Eleição · 15 de dezembro de 2026</div>
   </div>
 </footer>
