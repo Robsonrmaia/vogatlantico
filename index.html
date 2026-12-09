@@ -247,7 +247,7 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 <!-- ===== FOTO PARALLAX ===== -->
 <style>
 .pband{position:relative;height:clamp(380px,70vh,640px);overflow:hidden;color:#fff;display:grid;align-items:end}
-.pband .ph{position:absolute;left:0;right:0;top:-18%;height:136%;background:url(img/piscina.jpg) center/cover;will-change:transform}
+.pband .ph{position:absolute;left:0;right:0;top:-18%;height:136%;background:url(img/piscina-deck.jpg) 50% 62%/cover;will-change:transform}
 .pband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,29,41,0) 30%,rgba(7,29,41,.85))}
 .pband .q{position:relative;z-index:2;padding:0 max(5vw,18px) clamp(36px,5vw,64px);max-width:1180px;margin:0 auto;width:100%}
 .pband h2{font-size:clamp(34px,5.4vw,64px);font-style:italic}
@@ -283,7 +283,12 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
 .track img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .track figure:hover img{transform:scale(1.06)}
 .track figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 18px;background:linear-gradient(transparent,rgba(7,29,41,.85));font-weight:600}
-.gnote{font-size:13px;opacity:.6;margin:10px 0 0}
+.gnote{font-size:13px;opacity:.6;margin:0}
+.gfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.gdots{display:flex;gap:2px}
+.gdots button{width:28px;height:28px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.gdots button::after{content:"";width:8px;height:8px;border-radius:8px;background:rgba(255,255,255,.35);transition:width .35s,background .35s}
+.gdots button.on::after{width:24px;background:var(--aqua)}
 </style>
 <section class="band gal" data-slide>
   <div class="wrap gtop rv">
@@ -291,8 +296,14 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
     <div class="gnav"><button type="button" id="gp" aria-label="Foto anterior">←</button><button type="button" id="gn" aria-label="Próxima foto">→</button></div>
   </div>
   <div class="track" id="track" tabindex="0" aria-label="Galeria de fotos"></div>
-  <div class="wrap"><p class="gnote">Fotos reais do condomínio.</p></div>
+  <div class="wrap gfoot"><div class="gdots" id="gdots"></div><p class="gnote">Fotos reais do condomínio.</p></div>
 </section>
+
+<!-- ===== FAIXA AÉREA ===== -->
+<div class="pband" data-slide>
+  <div class="ph" data-par="0.18" style="background-image:url(img/aerea.jpg);background-position:50% 45%" role="img" aria-label="Vista aérea da área de lazer do VOG Atlântico"></div>
+  <div class="q rv"><h2>Um condomínio com tudo para ser referência.</h2><p>Piscina, salão, parquinho e áreas verdes: com boa gestão, o potencial vira qualidade de vida e valorização.</p></div>
+</div>
 
 <!-- ===== CRONOGRAMA ===== -->
 <style>
@@ -486,11 +497,20 @@ $$('[data-all]').forEach(b=>b.addEventListener('click',()=>{const cs=$$('#cards-
 
 /* galeria — para adicionar fotos, coloque o arquivo em img/ e inclua uma linha aqui */
 const FOTOS=[
- ['img/portaria.jpg','Portaria e acesso principal'],
- ['img/piscina.jpg','Área da piscina e deck']
+ ['img/aerea.jpg','Vista aérea: piscina, salão de festas e parquinho','50% 40%'],
+ ['img/vias.jpg','Vias internas e áreas verdes','50% 50%'],
+ ['img/piscina-salao.jpg','Piscina e salão de festas','50% 62%'],
+ ['img/blocos.jpg','Blocos residenciais e estacionamento','50% 50%'],
+ ['img/piscina-deck.jpg','Piscina, deck e área de convivência','50% 60%'],
+ ['img/portaria.jpg','Portaria e acesso principal','50% 50%'],
+ ['img/piscina.jpg','Deck da piscina','50% 50%']
 ];
 const tr=$('#track');
-tr.innerHTML=FOTOS.map(([s,c])=>`<figure><img src="${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+tr.innerHTML=FOTOS.map(([s,c,p])=>`<figure><img src="${s}" alt="${c}" loading="lazy" style="object-position:${p||'50% 50%'}"><figcaption>${c}</figcaption></figure>`).join('');
+const dots=$('#gdots');dots.innerHTML=FOTOS.map((f,i)=>`<button type="button" aria-label="Foto ${i+1}" data-i="${i}"></button>`).join('');
+const db=[...dots.children];db.forEach(b=>b.onclick=()=>tr.children[+b.dataset.i].scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest',inline:'center'}));
+const gi=()=>{const c=tr.scrollLeft+tr.clientWidth/2;let k=0,best=1e9;[...tr.children].forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<best){best=d;k=i}});db.forEach((b,i)=>b.classList.toggle('on',i===k))};
+tr.addEventListener('scroll',()=>requestAnimationFrame(gi),{passive:true});gi();
 const step=d=>{const f=tr.querySelector('figure');tr.scrollBy({left:d*(f.offsetWidth+18),behavior:RM?'auto':'smooth'})};
 $('#gp').onclick=()=>step(-1);$('#gn').onclick=()=>step(1);
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
