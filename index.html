@@ -390,6 +390,44 @@ nav ul a:hover,nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
   </div>
 </section>
 
+<!-- ===== MAPA ===== -->
+<style>
+.mapa .mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mapa p.lead{color:var(--mute);margin:18px 0 0}
+.mframe{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(11,42,58,.6);aspect-ratio:16/10;background:var(--card)}
+.mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mframe .ph-map{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font-size:15px}
+.pin{display:flex;gap:14px;align-items:flex-start;margin-top:24px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.pin svg{flex:none;color:var(--sea)}
+.pin b{display:block;font-size:17px}.pin span{font-size:14px;color:var(--mute)}
+.mbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.mbtns a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .3s}
+.mbtns a:hover{transform:translateY(-2px)}
+.mbtns .p{background:var(--sea);color:#fff}.mbtns .s{border:1px solid var(--line);color:var(--ink)}
+@media(max-width:860px){.mapa .mg{grid-template-columns:minmax(0,1fr)}.mframe{aspect-ratio:4/3}}
+</style>
+<section class="band mapa" id="mapa" data-slide>
+  <div class="wrap mg">
+    <div class="rv">
+      <div class="kick">Onde estamos</div>
+      <h2>Nosso lugar na Zona Sul de Ilhéus</h2>
+      <p class="lead">O VOG Atlântico é a casa de todos nós. Cuidar dele bem é cuidar do nosso dia a dia e do valor de cada unidade.</p>
+      <div class="pin">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><b>Condomínio VOG Atlântico</b><span>Ilhéus · Bahia</span></div>
+      </div>
+      <div class="mbtns">
+        <a class="p" href="https://www.google.com/maps/dir/?api=1&amp;destination=Condom%C3%ADnio%20VOG%20Atl%C3%A2ntico%2C%20Ilh%C3%A9us%20-%20BA" target="_blank" rel="noopener">Como chegar</a>
+        <a class="s" href="https://www.google.com/maps/search/?api=1&amp;query=Condom%C3%ADnio%20VOG%20Atl%C3%A2ntico%2C%20Ilh%C3%A9us%20-%20BA" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+    </div>
+    <div class="mframe rv">
+      <div class="ph-map">Carregando mapa…</div>
+      <iframe title="Mapa do Condomínio VOG Atlântico" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Condom%C3%ADnio%20VOG%20Atl%C3%A2ntico%2C%20Ilh%C3%A9us%20-%20BA&amp;z=16&amp;hl=pt-BR&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
 <!-- ===== PEDIDO DE VOTO ===== -->
 <style>
 .voto{position:relative;overflow:hidden;background:var(--sand);text-align:center}
